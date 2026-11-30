@@ -682,9 +682,9 @@ h1, h2, h3, p { margin-top: 0; }
 .intro-material-title {
   max-width: 650px;
   margin: 18px auto 8px;
-  background: linear-gradient(108deg, #634673 0%, #a46391 52%, #698467 100%);
-  background-size: 220% 100%;
-  animation: intro-title-flow 13s ease-in-out infinite;
+  background: linear-gradient(108deg, #634673 0%, #9d6790 34%, #dfc2da 50%, #9d6790 66%, #698467 100%);
+  background-size: 260% 100%;
+  animation: intro-title-flow 10s ease-in-out infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -718,8 +718,8 @@ h1, h2, h3, p { margin-top: 0; }
 }
 
 .app-shell[data-theme="dark"] .intro-material-title {
-  background: linear-gradient(108deg, #e3c5ec 0%, #e4aaca 52%, #b8d5b5 100%);
-  background-size: 220% 100%;
+  background: linear-gradient(108deg, #e3c5ec 0%, #e9b9d8 34%, #f4dced 50%, #e9b9d8 66%, #b8d5b5 100%);
+  background-size: 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
