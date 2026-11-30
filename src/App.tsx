@@ -12,16 +12,16 @@ type Theme = 'light' | 'dark';
 
 const questions = [
   {
-    title: 'Depois de um dia cansativo, quando você chega em casa e pega o celular para se distrair, o que você gostaria de fazer no seu tempo livre?',
-    options: ['Desacelerar e ter alguns minutos de calma.', 'Fazer algo criativo com as minhas mãos.', 'Me afastar um pouco das telas.', 'Aproveitar meu tempo livre aprendendo algo novo.'],
+    title: 'Você abriu o celular por alguns minutos… mas, quando percebe, já passou meia hora. O que você gostaria de fazer nesse tempo livre?',
+    options: ['Desacelerar e ter um momento de calma.', 'Fazer algo criativo com as minhas mãos.', 'Ficar longe das telas por alguns minutos.'],
   },
   {
-    title: 'Se você pudesse substituir alguns minutos rolando o celular por uma atividade prazerosa, o que mais combinaria com você?',
-    options: ['Uma pausa tranquila para aliviar a cabeça.', 'Um passo a passo para criar sem complicação.', 'Uma atividade manual para fazer no meu ritmo.', 'Algo prazeroso que eu pudesse começar hoje.'],
+    title: 'Se você trocasse alguns minutos rolando o celular por um momento só seu, o que mais combinaria com você?',
+    options: ['Uma pausa tranquila, sem pressa.', 'Uma atividade manual para fazer no meu ritmo.', 'Um passatempo prazeroso para começar hoje.'],
   },
   {
-    title: 'Que tipo de apoio ajudaria você a dar o primeiro traço?',
-    options: ['Modelos visuais para acompanhar.', 'Sequências que mostrem como construir o desenho.', 'Exercícios com diferentes níveis de dificuldade.', 'Liberdade para escolher por onde começar.'],
+    title: 'O que faria você querer começar a desenhar sua primeira mandala?',
+    options: ['Ter modelos visuais para acompanhar.', 'Seguir um passo a passo simples.', 'Escolher um exercício que combine comigo.'],
   },
 ];
 
@@ -51,21 +51,21 @@ function getSavedTheme(): Theme {
 
 function buildPreferenceMessage(answers: Answer[]): string {
   const indexes = answers.map((answer, index) => Math.max(0, questions[index].options.indexOf(answer ?? '')));
-  const goals = ['desacelerar e ter alguns minutos de calma', 'fazer algo criativo com as mãos', 'se afastar um pouco das telas', 'aproveitar o tempo livre aprendendo algo novo'];
-  const firstSteps = ['uma pausa tranquila para aliviar a cabeça', 'um passo a passo para criar sem complicação', 'uma atividade manual para fazer no seu ritmo', 'algo prazeroso que você possa começar hoje'];
-  const supports = ['modelos visuais para acompanhar os desenhos', 'sequências de construção para seguir etapa a etapa', 'cinco níveis de dificuldade para explorar', 'mais de 500 exercícios em cinco níveis'];
+  const goals = ['desacelerar e ter um momento de calma', 'fazer algo criativo com as mãos', 'ficar longe das telas por alguns minutos'];
+  const firstSteps = ['uma pausa tranquila, sem pressa', 'uma atividade manual para fazer no seu ritmo', 'um passatempo prazeroso para começar hoje'];
+  const supports = ['modelos visuais para acompanhar os desenhos', 'um passo a passo simples', 'um exercício que combine com você'];
   const goal = goals[indexes[0]];
   const firstStep = firstSteps[indexes[1]];
   const support = supports[indexes[2]];
 
-  return `Depois de um dia corrido, você busca ${goal} e gostaria de encontrar ${firstStep}. O guia pode combinar com essa busca ao oferecer ${support}, para você criar sem pressa e aproveitar melhor o seu tempo livre.`;
+  return `Pelo que você respondeu, você quer ${goal} e gostaria de encontrar ${firstStep}. O guia pode ser esse começo: ele oferece ${support}, para você trocar alguns minutos de tela por um momento criativo seu.`;
 }
 
 function buildCompactPreferenceMessage(answers: Answer[]): string {
   const indexes = answers.map((answer, index) => Math.max(0, questions[index].options.indexOf(answer ?? '')));
-  const goals = ['desacelerar', 'criar com as mãos', 'se afastar das telas', 'aprender algo novo'];
-  const firstSteps = ['uma pausa tranquila', 'um passo a passo simples', 'uma atividade manual', 'algo para começar hoje'];
-  const supports = ['modelos visuais', 'passo a passo', 'cinco níveis', 'mais de 500 exercícios'];
+  const goals = ['desacelerar', 'criar com as mãos', 'ficar longe das telas'];
+  const firstSteps = ['uma pausa tranquila', 'uma atividade manual', 'algo prazeroso para começar hoje'];
+  const supports = ['modelos visuais', 'um passo a passo simples', 'um exercício no seu ritmo'];
 
   return `Você quer ${goals[indexes[0]]}, busca ${firstSteps[indexes[1]]} e pode começar com ${supports[indexes[2]]}.`;
 }
@@ -76,11 +76,11 @@ function buildOfferMatch(answers: Answer[]): string | null {
   const goalIndex = Math.max(0, questions[0].options.indexOf(answers[0] ?? ''));
   const firstStepIndex = Math.max(0, questions[1].options.indexOf(answers[1] ?? ''));
   const supportIndex = Math.max(0, questions[2].options.indexOf(answers[2] ?? ''));
-  const goals = ['uma pausa tranquila no seu dia', 'uma atividade criativa para fazer com as próprias mãos', 'a chance de aprender algo novo sem pressa', 'um tempo longe das telas'];
-  const firstSteps = ['uma pausa tranquila para aliviar a cabeça', 'um passo a passo para criar sem complicação', 'uma atividade manual para fazer no seu ritmo', 'algo prazeroso para começar hoje'];
-  const supports = ['modelos visuais para acompanhar os desenhos', 'sequências de construção para seguir etapa a etapa', 'cinco níveis de dificuldade para explorar', 'mais de 500 exercícios em cinco níveis'];
+  const goals = ['uma pausa tranquila no seu dia', 'uma atividade criativa para fazer com as próprias mãos', 'um tempo longe das telas'];
+  const firstSteps = ['uma pausa tranquila, sem pressa', 'uma atividade manual para fazer no seu ritmo', 'um passatempo prazeroso para começar hoje'];
+  const supports = ['modelos visuais para acompanhar os desenhos', 'um passo a passo simples', 'um exercício que combine com você'];
 
-  return `Depois de um dia corrido, você busca ${goals[goalIndex]} e quer ${firstSteps[firstStepIndex]}. O guia oferece ${supports[supportIndex]} para você começar sem complicação.`;
+  return `Você busca ${goals[goalIndex]} e quer ${firstSteps[firstStepIndex]}. O guia oferece ${supports[supportIndex]} para você começar sem complicação.`;
 }
 
 function Header({ onRestart, theme, onToggleTheme }: {
@@ -403,8 +403,8 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
   return (
     <section className="quiz-card intro-card intro-card--product" aria-labelledby="intro-title">
       <div className="intro-copy">
-        <span className="eyebrow"><span className="eyebrow-line" /> SUPER PACK ALMA EM MANDALA + BÔNUS EXCLUSIVO</span>
-        <h1 id="intro-title">+500 páginas guiadas +80 desenhos florais de bônus</h1>
+        <span className="eyebrow"><span className="eyebrow-line" /> UM CONVITE A SAIR DO AUTOMÁTICO</span>
+        <h1 id="intro-title" className="intro-hook">10 minutos no celular podem virar meia hora — que tal usar esse tempo para você?</h1>
         <div className="intro-video">
           <video
             ref={videoRef}
@@ -434,11 +434,12 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
             <source src={QUIZ_VSL_VIDEO} type="video/mp4" />
           </video>
         </div>
+        <h2 className="intro-material-title">+500 páginas guiadas +80 desenhos florais de bônus</h2>
         <p className="intro-lede">Receba um material digital completo em PDF, com exercícios guiados, modelos de mandalas e, como bônus, uma coleção especial com +80 desenhos florais grandes para imprimir e criar no seu ritmo — mesmo que você nunca tenha desenhado antes. Tudo isso por apenas R$ 19,90.</p>
         <div className="intro-actions" role="group" aria-label="Escolha como continuar">
           <button className="button button--primary button--wide" onClick={onStart} type="button">
-            <span className="intro-cta-label intro-cta-label--desktop">QUERO VER O QUE VEM NO GUIA →</span>
-            <span className="intro-cta-label intro-cta-label--mobile">Responder Quiz</span>
+            <span className="intro-cta-label intro-cta-label--desktop">QUERO RESPONDER 3 PERGUNTAS →</span>
+            <span className="intro-cta-label intro-cta-label--mobile">Responder 3 perguntas</span>
           </button>
           <button className="button button--quiet button--wide" onClick={onSkip} type="button">Pular Quiz</button>
         </div>

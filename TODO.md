@@ -169,3 +169,9 @@ Commit de publicação: `528fede` (`Add A/B landing page variant B`).
 Evidência local: `pnpm run build` e `git diff --check` passaram; manifesto e assets responderam HTTP 200.
 Evidência pública: o bundle publicado contém a versão B; `/oferta` e `/oferta-b` retornam HTTP 200.
 Commit de publicação: `528fede` (`Add A/B landing page variant B`).
+
+## Gancho de anúncio e quiz de identificação — em andamento
+- [x] Reposicionar a abertura para apresentar primeiro a dor reconhecível do tempo perdido no celular, depois o VSL e, em seguida, os entregáveis confirmados do material.
+- [x] Reescrever o gancho com a tipografia principal e degradê da paleta, sem remover os entregáveis, preço ou checkout existentes.
+- [x] Reduzir o quiz para três perguntas diretas, cada uma com três respostas fáceis de reconhecer, mantendo a resposta final personalizada com base nas escolhas.
+- [ ] Validar a nova composição em mobile e desktop, incluindo leitura do gancho, VSL, CTA e transição até a solução do quiz.

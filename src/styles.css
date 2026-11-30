@@ -667,6 +667,45 @@ h1, h2, h3, p { margin-top: 0; }
   .intro-video { aspect-ratio: 16 / 6.5; }
 }
 
+.intro-card--product .intro-hook {
+  max-width: 700px;
+  margin: 8px auto 15px;
+  font-size: clamp(31px, 4.1vw, 45px);
+  line-height: 1.1;
+  letter-spacing: -.9px;
+  background: linear-gradient(112deg, #654776 0%, #a76d99 52%, #738b70 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro-material-title {
+  max-width: 650px;
+  margin: 18px auto 8px;
+  color: var(--graphite);
+  font: 500 clamp(25px, 3.2vw, 34px)/1.12 var(--display);
+  letter-spacing: -.45px;
+}
+
+.app-shell[data-theme="dark"] .intro-material-title { color: var(--theme-text); }
+
+@media (max-width: 700px) {
+  .intro-card--product .intro-hook {
+    max-width: 34ch;
+    margin: 5px auto 9px;
+    font-size: clamp(28px, 8vw, 35px);
+    line-height: 1.08;
+  }
+
+  .intro-material-title {
+    max-width: 30ch;
+    margin: 11px auto 6px;
+    font-size: clamp(23px, 7vw, 29px);
+    line-height: 1.08;
+  }
+}
+
+
 .app-shell[data-theme="dark"] .intro-product-mockup figcaption { color: var(--theme-muted); }
 
 .purchase-toast {
