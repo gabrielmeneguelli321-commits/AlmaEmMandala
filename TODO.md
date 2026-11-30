@@ -175,3 +175,9 @@ Commit de publicação: `528fede` (`Add A/B landing page variant B`).
 - [x] Reescrever o gancho com a tipografia principal e degradê da paleta, sem remover os entregáveis, preço ou checkout existentes.
 - [x] Reduzir o quiz para três perguntas diretas, cada uma com três respostas fáceis de reconhecer, mantendo a resposta final personalizada com base nas escolhas.
 - [ ] Validar a nova composição em mobile e desktop, incluindo leitura do gancho, VSL, CTA e transição até a solução do quiz.
+
+## Lapidação estratégica da página de entrada — em andamento
+- [x] Alinhar o primeiro impacto ao contexto do anúncio: dor concreta do tempo perdido no celular, seguida pelo VSL e pela solução visual do material.
+- [x] Tornar a proposta de ação explícita: três perguntas rápidas, sem cadastro e com duração estimada inferior a um minuto.
+- [x] Manter a personalização prudente no resultado, conectando cada resposta a recursos confirmados do guia e conduzindo ao checkout sem urgência artificial ou alegações não comprovadas.
+- [ ] Validar a jornada completa publicada, do anúncio simulado à conclusão do quiz e ao clique de compra.

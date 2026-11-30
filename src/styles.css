@@ -687,7 +687,16 @@ h1, h2, h3, p { margin-top: 0; }
   letter-spacing: -.45px;
 }
 
+.intro-bridge {
+  max-width: 40ch;
+  margin: 7px auto 12px;
+  color: #6d6470;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 .app-shell[data-theme="dark"] .intro-material-title { color: var(--theme-text); }
+.app-shell[data-theme="dark"] .intro-bridge { color: var(--theme-copy); }
 
 @media (max-width: 700px) {
   .intro-card--product .intro-hook {
@@ -702,6 +711,13 @@ h1, h2, h3, p { margin-top: 0; }
     margin: 11px auto 6px;
     font-size: clamp(23px, 7vw, 29px);
     line-height: 1.08;
+  }
+
+  .intro-bridge {
+    max-width: 34ch;
+    margin: 5px auto 8px;
+    font-size: 13px;
+    line-height: 1.35;
   }
 }
 

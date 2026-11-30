@@ -403,8 +403,8 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
   return (
     <section className="quiz-card intro-card intro-card--product" aria-labelledby="intro-title">
       <div className="intro-copy">
-        <span className="eyebrow"><span className="eyebrow-line" /> UM CONVITE A SAIR DO AUTOMÁTICO</span>
-        <h1 id="intro-title" className="intro-hook">10 minutos no celular podem virar meia hora — que tal usar esse tempo para você?</h1>
+        <span className="eyebrow"><span className="eyebrow-line" /> UM MOMENTO SÓ SEU COMEÇA AQUI</span>
+        <h1 id="intro-title" className="intro-hook">Você pega o celular por 10 minutos… e, quando percebe, já passou meia hora.</h1>
         <div className="intro-video">
           <video
             ref={videoRef}
@@ -436,6 +436,7 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
         </div>
         <h2 className="intro-material-title">+500 páginas guiadas +80 desenhos florais de bônus</h2>
         <p className="intro-lede">PDF com exercícios guiados + bônus com 80 desenhos florais para imprimir e criar no seu ritmo. Você recebe os arquivos por e-mail após o pagamento. R$ 19,90.</p>
+        <p className="intro-bridge">Responda 3 perguntas rápidas e descubra se este jeito de criar combina com o seu momento.</p>
         <div className="intro-actions" role="group" aria-label="Escolha como continuar">
           <button className="button button--primary button--wide" onClick={onStart} type="button">
             <span className="intro-cta-label intro-cta-label--desktop">QUERO RESPONDER 3 PERGUNTAS →</span>
@@ -443,7 +444,7 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
           </button>
           <button className="button button--quiet button--wide" onClick={onSkip} type="button">Pular Quiz</button>
         </div>
-        <p className="button-note">O quiz é opcional · Sem cadastro</p>
+        <p className="button-note">3 perguntas rápidas · Sem cadastro · Leva menos de 1 minuto</p>
         <figure className="intro-product-mockup">
           <img
             src={QUIZ_INTRO_IMAGE}
