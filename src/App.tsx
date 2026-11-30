@@ -413,9 +413,8 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
             loop
             muted
             playsInline
-            controls={isMobileViewport}
             preload={isMobileViewport ? 'none' : 'auto'}
-            onClick={!isMobileViewport ? (event) => {
+            onClick={(event) => {
               const video = event.currentTarget;
               if (video.paused) {
                 video.muted = true;
@@ -423,7 +422,7 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
               } else {
                 video.pause();
               }
-            } : undefined}
+            }}
             onCanPlay={(event) => {
               const video = event.currentTarget;
               if (!isMobileViewport && video.paused) void video.play().catch(() => undefined);
