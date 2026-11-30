@@ -435,7 +435,7 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
           </video>
         </div>
         <h2 className="intro-material-title">+500 páginas guiadas +80 desenhos florais de bônus</h2>
-        <p className="intro-lede">Receba um material digital completo em PDF, com exercícios guiados, modelos de mandalas e, como bônus, uma coleção especial com +80 desenhos florais grandes para imprimir e criar no seu ritmo — mesmo que você nunca tenha desenhado antes. Tudo isso por apenas R$ 19,90.</p>
+        <p className="intro-lede">PDF com exercícios guiados + bônus com 80 desenhos florais para imprimir e criar no seu ritmo. Você recebe os arquivos por e-mail após o pagamento. R$ 19,90.</p>
         <div className="intro-actions" role="group" aria-label="Escolha como continuar">
           <button className="button button--primary button--wide" onClick={onStart} type="button">
             <span className="intro-cta-label intro-cta-label--desktop">QUERO RESPONDER 3 PERGUNTAS →</span>
