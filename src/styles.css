@@ -682,8 +682,8 @@ h1, h2, h3, p { margin-top: 0; }
 .intro-material-title {
   max-width: 650px;
   margin: 18px auto 8px;
-  background: linear-gradient(108deg, #634673 0%, #9d6790 34%, #dfc2da 50%, #9d6790 66%, #698467 100%);
-  background-size: 260% 100%;
+  background: linear-gradient(108deg, #634673 0%, #8f5b84 40%, #f8e9f4 47%, #fff7fd 50%, #f8e9f4 53%, #8f5b84 60%, #698467 100%);
+  background-size: 300% 100%;
   animation: intro-title-flow 10s ease-in-out infinite;
   -webkit-background-clip: text;
   background-clip: text;
@@ -694,8 +694,8 @@ h1, h2, h3, p { margin-top: 0; }
 }
 
 @keyframes intro-title-flow {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
 }
 
 .intro-card--product .intro-lede {
@@ -718,8 +718,8 @@ h1, h2, h3, p { margin-top: 0; }
 }
 
 .app-shell[data-theme="dark"] .intro-material-title {
-  background: linear-gradient(108deg, #e3c5ec 0%, #e9b9d8 34%, #f4dced 50%, #e9b9d8 66%, #b8d5b5 100%);
-  background-size: 260% 100%;
+  background: linear-gradient(108deg, #dcb9e8 0%, #d99ac5 40%, #fae8f6 47%, #fff5fd 50%, #fae8f6 53%, #d99ac5 60%, #b8d5b5 100%);
+  background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
