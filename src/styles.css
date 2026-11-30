@@ -1,11 +1,11 @@
 :root {
   font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif;
   color: #36323a;
-  background: #f7f2ea;
+  background: #fbf8f2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --cream: #f7f2ea;
+  --cream: #fbf8f2;
   --paper: #fffdf9;
   --purple: #78628c;
   --purple-deep: #5d496e;
