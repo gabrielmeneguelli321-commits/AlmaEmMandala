@@ -683,11 +683,19 @@ h1, h2, h3, p { margin-top: 0; }
   max-width: 650px;
   margin: 18px auto 8px;
   background: linear-gradient(108deg, #634673 0%, #a46391 52%, #698467 100%);
+  background-size: 220% 100%;
+  animation: intro-title-flow 13s ease-in-out infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   font: 500 clamp(25px, 3.2vw, 34px)/1.12 var(--display);
   letter-spacing: -.45px;
+  will-change: background-position;
+}
+
+@keyframes intro-title-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .intro-card--product .intro-lede {
@@ -711,12 +719,17 @@ h1, h2, h3, p { margin-top: 0; }
 
 .app-shell[data-theme="dark"] .intro-material-title {
   background: linear-gradient(108deg, #e3c5ec 0%, #e4aaca 52%, #b8d5b5 100%);
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .app-shell[data-theme="dark"] .intro-bridge { color: var(--theme-copy); }
 .app-shell[data-theme="dark"] .intro-card--product .intro-lede { color: #e8dfe9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-material-title { animation: none; }
+}
 
 @media (max-width: 700px) {
   .intro-card--product .intro-hook {
