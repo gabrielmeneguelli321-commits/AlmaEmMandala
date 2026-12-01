@@ -767,6 +767,49 @@ h1, h2, h3, p { margin-top: 0; }
 
 .app-shell[data-theme="dark"] .intro-product-mockup figcaption { color: var(--theme-muted); }
 
+/* Lapidação da entrada principal: editorial, acolhedora e fácil de escanear. */
+.intro-card--product {
+  border-color: rgba(103, 78, 111, .14);
+  background: linear-gradient(180deg, #fffdf9 0%, #fffaf4 100%);
+  box-shadow: 0 22px 58px rgba(84, 65, 82, .11);
+}
+
+.intro-card--product .intro-copy { max-width: 650px; }
+.intro-card--product .eyebrow { color: var(--purple-deep); font-size: 10px; letter-spacing: 1.45px; }
+.intro-card--product .intro-hook {
+  max-width: 30ch;
+  line-height: 1.08;
+  letter-spacing: -.7px;
+  text-wrap: balance;
+}
+.intro-hook__invite { margin-top: 12px; font-style: italic; }
+.intro-material-title { max-width: 34ch; line-height: 1.18; text-wrap: balance; }
+.intro-bridge { max-width: 38ch; color: #5f5364; font-size: 16px; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.intro-actions { gap: 10px; margin-top: 2px; }
+.intro-actions .button { min-height: 52px; border-radius: 10px; font-size: 12px; font-weight: 700; letter-spacing: .2px; }
+.intro-actions .button--primary { background: linear-gradient(135deg, #735786 0%, #9a6d96 100%); box-shadow: 0 9px 22px rgba(120, 98, 140, .23); }
+.intro-actions .button--primary:hover { background: linear-gradient(135deg, #624775 0%, #875a83 100%); }
+.intro-actions .button--quiet { border-color: #cbbbd0; background: rgba(255, 253, 249, .62); }
+.intro-actions .button--quiet:hover { background: #f4edf5; }
+.button-note { color: #716876; font-size: 13px; letter-spacing: .05px; }
+.intro-card--product .intro-lede { max-width: 42ch; color: #554b5a; font-size: 16px; line-height: 1.62; }
+
+.app-shell[data-theme="dark"] .intro-card--product {
+  border-color: var(--theme-border);
+  background: linear-gradient(180deg, #29242f 0%, #25212a 100%);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, .28);
+}
+.app-shell[data-theme="dark"] .intro-bridge { color: var(--theme-copy); }
+.app-shell[data-theme="dark"] .intro-card--product .intro-lede { color: var(--theme-copy); }
+
+@media (max-width: 700px) {
+  .intro-card--product .intro-hook { max-width: 29ch; letter-spacing: -.45px; }
+  .intro-material-title { max-width: 32ch; }
+  .intro-bridge { max-width: 32ch; font-size: 15px; }
+  .intro-actions .button { min-height: 50px; border-radius: 9px; }
+  .intro-card--product .intro-lede { font-size: 15px; line-height: 1.52; }
+}
+
 .purchase-toast {
   position: fixed;
   z-index: 12;
