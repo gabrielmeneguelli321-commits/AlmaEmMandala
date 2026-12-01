@@ -436,6 +436,7 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
           </video>
         </div>
         <h2 className="intro-material-title">São +500 páginas guiadas para praticar, estimular sua concentração e desenvolver sua criatividade. Bônus: +80 desenhos florais para colorir.</h2>
+        <p className="intro-bridge">Responda 3 perguntas rápidas e descubra se este jeito de criar combina com o seu momento.</p>
         <div className="intro-actions" role="group" aria-label="Escolha como continuar">
           <button className="button button--primary button--wide" onClick={onStart} type="button">
             <span className="intro-cta-label intro-cta-label--desktop">QUERO RESPONDER 3 PERGUNTAS →</span>
@@ -445,7 +446,6 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
         </div>
         <p className="button-note">3 perguntas rápidas · Sem cadastro · Leva menos de 1 minuto</p>
         <p className="intro-lede">PDF com exercícios guiados + bônus com 80 desenhos florais para imprimir e criar no seu ritmo. Você recebe os arquivos por e-mail após o pagamento. R$ 19,90.</p>
-        <p className="intro-bridge">Responda 3 perguntas rápidas e descubra se este jeito de criar combina com o seu momento.</p>
         <figure className="intro-product-mockup">
           <img
             src={QUIZ_INTRO_IMAGE}
