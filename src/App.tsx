@@ -363,42 +363,36 @@ function App() {
 
 function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMobileViewport, setIsMobileViewport] = useState(() =>
-    window.matchMedia('(max-width: 700px)').matches,
-  );
-
-  useEffect(() => {
-    const mobileQuery = window.matchMedia('(max-width: 700px)');
-    const syncViewport = () => setIsMobileViewport(mobileQuery.matches);
-    syncViewport();
-    mobileQuery.addEventListener('change', syncViewport);
-    return () => mobileQuery.removeEventListener('change', syncViewport);
-  }, []);
+  const userPausedVideoRef = useRef(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const startMuted = () => {
+    const tryAutoplay = () => {
+      if (userPausedVideoRef.current) return;
       video.muted = true;
       video.defaultMuted = true;
       video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
-      if (!isMobileViewport) void video.play().catch(() => undefined);
+      if (video.paused) void video.play().catch(() => undefined);
     };
 
-    if (isMobileViewport) video.pause();
-    else startMuted();
-    video.addEventListener('loadedmetadata', startMuted);
-    video.addEventListener('loadeddata', startMuted);
-    video.addEventListener('canplay', startMuted);
+    tryAutoplay();
+    video.addEventListener('loadedmetadata', tryAutoplay);
+    video.addEventListener('loadeddata', tryAutoplay);
+    video.addEventListener('canplay', tryAutoplay);
+    window.addEventListener('pageshow', tryAutoplay);
+    document.addEventListener('visibilitychange', tryAutoplay);
 
     return () => {
-      video.removeEventListener('loadedmetadata', startMuted);
-      video.removeEventListener('loadeddata', startMuted);
-      video.removeEventListener('canplay', startMuted);
+      video.removeEventListener('loadedmetadata', tryAutoplay);
+      video.removeEventListener('loadeddata', tryAutoplay);
+      video.removeEventListener('canplay', tryAutoplay);
+      window.removeEventListener('pageshow', tryAutoplay);
+      document.removeEventListener('visibilitychange', tryAutoplay);
     };
-  }, [isMobileViewport]);
+  }, []);
 
   return (
     <section className="quiz-card intro-card intro-card--product" aria-labelledby="intro-title">
@@ -409,23 +403,28 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
           <video
             ref={videoRef}
             className="intro-video__media"
-            autoPlay={!isMobileViewport}
+            autoPlay
             loop
             muted
             playsInline
-            preload={isMobileViewport ? 'none' : 'auto'}
+            preload="auto"
             onClick={(event) => {
               const video = event.currentTarget;
               if (video.paused) {
+                userPausedVideoRef.current = false;
                 video.muted = true;
                 void video.play().catch(() => undefined);
               } else {
+                userPausedVideoRef.current = true;
                 video.pause();
               }
             }}
             onCanPlay={(event) => {
               const video = event.currentTarget;
-              if (!isMobileViewport && video.paused) void video.play().catch(() => undefined);
+              if (!userPausedVideoRef.current && video.paused) {
+                video.muted = true;
+                void video.play().catch(() => undefined);
+              }
             }}
             poster={QUIZ_VSL_POSTER}
             aria-label="Demonstração de desenho de mandala, com narração em português."
