@@ -435,7 +435,7 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
             <source src={QUIZ_VSL_VIDEO} type="video/mp4" />
           </video>
         </div>
-        <h2 className="intro-material-title">+500 páginas guiadas +80 desenhos florais de bônus</h2>
+        <h2 className="intro-material-title">+500 páginas guiadas para praticar, estimular sua concentração e desenvolver sua criatividade. Bônus: +80 desenhos florais para colorir.</h2>
         <p className="intro-lede">PDF com exercícios guiados + bônus com 80 desenhos florais para imprimir e criar no seu ritmo. Você recebe os arquivos por e-mail após o pagamento. R$ 19,90.</p>
         <p className="intro-bridge">Responda 3 perguntas rápidas e descubra se este jeito de criar combina com o seu momento.</p>
         <div className="intro-actions" role="group" aria-label="Escolha como continuar">
