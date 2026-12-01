@@ -679,6 +679,9 @@ h1, h2, h3, p { margin-top: 0; }
   color: transparent;
 }
 
+.intro-hook > span { display: block; }
+.intro-hook__invite { margin-top: 9px; font-size: .78em; letter-spacing: -.55px; }
+
 .intro-material-title {
   max-width: 650px;
   margin: 18px auto 8px;

@@ -398,7 +398,10 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
     <section className="quiz-card intro-card intro-card--product" aria-labelledby="intro-title">
       <div className="intro-copy">
         <span className="eyebrow"><span className="eyebrow-line" /> UM MOMENTO SÓ SEU COMEÇA AQUI</span>
-        <h1 id="intro-title" className="intro-hook">Você pega o celular por 10 minutos… e, quando percebe, já passou meia hora.</h1>
+        <h1 id="intro-title" className="intro-hook">
+          <span>Você pega o celular por 10 minutos… e, quando percebe, já passou meia hora.</span>
+          <span className="intro-hook__invite">Vamos tirar um tempo só para você?</span>
+        </h1>
         <div className="intro-video">
           <video
             ref={videoRef}
