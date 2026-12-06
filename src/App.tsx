@@ -198,7 +198,8 @@ function PostQuizArt({ src, width, height, alt, caption, alignment }: {
 
 function App() {
   const initialPath = window.location.pathname;
-  const [view, setView] = useState<View>(initialPath === '/oferta' ? 'offer' : initialPath === '/oferta-b' ? 'offer-b' : 'intro');
+  // A página pública começa direto na oferta; o quiz permanece preservado em /quiz.
+  const [view, setView] = useState<View>(initialPath === '/oferta-b' ? 'offer-b' : initialPath === '/quiz' ? 'intro' : 'offer');
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map(() => null));
   const [transitioning, setTransitioning] = useState(false);
@@ -212,7 +213,7 @@ function App() {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      setView(path === '/oferta' ? 'offer' : path === '/oferta-b' ? 'offer-b' : 'intro');
+      setView(path === '/oferta-b' ? 'offer-b' : path === '/quiz' ? 'intro' : 'offer');
       setCheckoutNotice('');
     };
     window.addEventListener('popstate', handlePopState);
@@ -246,9 +247,7 @@ function App() {
 
   function startQuiz() {
     if (consent === 'accepted') trackMetaEvent('QuizStart', true);
-    if (window.location.pathname === '/oferta' || window.location.pathname === '/oferta-b') {
-      window.history.pushState({ page: 'quiz' }, '', '/');
-    }
+    window.history.pushState({ page: 'quiz' }, '', '/quiz');
     setAnswers(questions.map(() => null));
     setQuestionIndex(0);
     setView('quiz');
