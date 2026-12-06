@@ -243,7 +243,7 @@ function TransparentPrompt({ context }: { context: 'intro' | 'sales' | null }) {
 
 function App() {
   const initialPath = window.location.pathname;
-  const [view, setView] = useState<View>(initialPath === '/oferta' ? 'offer' : initialPath === '/oferta-b' ? 'offer-b' : 'intro');
+  const [view, setView] = useState<View>((initialPath === '/oferta' || initialPath === '/teste-sem-quiz') ? 'offer' : initialPath === '/oferta-b' ? 'offer-b' : 'intro');
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map(() => null));
   const [transitioning, setTransitioning] = useState(false);
@@ -257,7 +257,7 @@ function App() {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      setView(path === '/oferta' ? 'offer' : path === '/oferta-b' ? 'offer-b' : 'intro');
+      setView((path === '/oferta' || path === '/teste-sem-quiz') ? 'offer' : path === '/oferta-b' ? 'offer-b' : 'intro');
       setCheckoutNotice('');
     };
     window.addEventListener('popstate', handlePopState);
