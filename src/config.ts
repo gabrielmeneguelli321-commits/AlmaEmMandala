@@ -12,6 +12,8 @@ export const FUNNEL_CONFIG = {
   checkoutUrl: 'https://pay.cakto.com.br/gwf9s6z_1218085',
   /** Cupom real, se existir. Não preencher com código fictício. */
   couponCode: '',
+  /** Códigos reais da roleta, a preencher após a criação na Cakto. */
+  rouletteCoupons: [] as readonly string[],
   /** Nome do parâmetro exigido pelo checkout configurado. */
   couponParameter: 'coupon',
   /** Pixel só é carregado depois do consentimento quando um ID válido é configurado. */
@@ -35,15 +37,16 @@ export function formatPrice(value: number): string {
   }).format(value);
 }
 
-export function createCheckoutUrl(): string | null {
+export function createCheckoutUrl(couponOverride?: string): string | null {
   const configuredUrl = FUNNEL_CONFIG.checkoutUrl.trim();
   if (!configuredUrl) return null;
 
   try {
     const url = new URL(configuredUrl, window.location.href);
     if (url.protocol !== 'https:') return null;
-    if (FUNNEL_CONFIG.couponCode.trim()) {
-      url.searchParams.set(FUNNEL_CONFIG.couponParameter, FUNNEL_CONFIG.couponCode.trim());
+    const coupon = (couponOverride ?? FUNNEL_CONFIG.couponCode).trim();
+    if (coupon) {
+      url.searchParams.set(FUNNEL_CONFIG.couponParameter, coupon);
     }
     return url.toString();
   } catch {

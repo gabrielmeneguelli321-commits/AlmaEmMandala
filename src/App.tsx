@@ -4,6 +4,7 @@ import { createCheckoutUrl, formatPrice, FUNNEL_CONFIG, WOMAN_IMAGE } from './co
 import { enableMetaPixel, trackMetaEvent } from './tracking';
 import { OFFER_MOCKUP_IMAGE, QUIZ_INTRO_IMAGE, QUIZ_RESULT_IMAGE, QUIZ_VSL_POSTER, QUIZ_VSL_VIDEO, SAMPLE_WORKSHEET_IMAGE } from './config';
 import SalesPageB from './components/SalesPageB';
+import EngagementPopups from './components/EngagementPopups';
 
 type View = 'intro' | 'quiz' | 'result' | 'offer' | 'offer-b';
 type Answer = string | null;
@@ -338,8 +339,8 @@ function App() {
     if (choice === 'accepted') enableMetaPixel();
   }
 
-  function startCheckout() {
-    const checkoutUrl = createCheckoutUrl();
+  function startCheckout(couponOverride?: string) {
+    const checkoutUrl = createCheckoutUrl(couponOverride);
     if (!checkoutUrl) {
       setCheckoutNotice('A compra online ainda não está liberada. O responsável pelo produto precisa configurar a URL oficial do checkout antes da publicação.');
       window.setTimeout(() => document.getElementById('checkout-notice')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
@@ -400,6 +401,7 @@ function App() {
         </aside>
       )}
       <TransparentPrompt context={view === 'intro' ? 'intro' : view === 'offer' || view === 'offer-b' ? 'sales' : null} />
+      {view === 'offer' && <EngagementPopups onBuy={startCheckout} />}
     </div>
   );
 }
@@ -576,7 +578,6 @@ function SalesPage({ onBuy, notice, matchMessage }: { onBuy: () => void; notice:
         <div className="hero-copy">
           <span className="eyebrow"><span className="eyebrow-line" /> UM GUIA PARA CRIAR COM CALMA</span>
           <h1>Descubra o prazer de desenhar lindas mandalas, <em>mesmo que você nunca tenha desenhado antes.</em></h1>
-          <div className="hero-visual"><ProductMockup /></div>
           <p className="hero-lede">Um passatempo criativo, com mais de 500 exercícios guiados para você acompanhar, desenhar e aproveitar momentos de tranquilidade no seu próprio ritmo.</p>
           <div className="hero-details">
             <span><i className="detail-check" /> +500 exercícios guiados</span>
@@ -595,6 +596,7 @@ function SalesPage({ onBuy, notice, matchMessage }: { onBuy: () => void; notice:
             </aside>
           )}
         </div>
+        <div className="hero-visual"><ProductMockup /></div>
       </section>
 
       <div className="trust-ribbon"><span>SEM EXPERIÊNCIA PRÉVIA</span><i /> <span>SEM PRESSA</span><i /> <span>NO SEU PRÓPRIO RITMO</span></div>
