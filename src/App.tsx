@@ -5,6 +5,7 @@ import { enableMetaPixel, trackMetaEvent } from './tracking';
 import { OFFER_MOCKUP_IMAGE, QUIZ_INTRO_IMAGE, QUIZ_RESULT_IMAGE, QUIZ_VSL_POSTER, QUIZ_VSL_VIDEO, SAMPLE_WORKSHEET_IMAGE } from './config';
 import SalesPageB from './components/SalesPageB';
 import PurchaseToast from './components/PurchaseToast';
+import EngagementPopups from './components/EngagementPopups';
 
 type View = 'intro' | 'quiz' | 'result' | 'offer' | 'offer-b';
 type Answer = string | null;
@@ -357,6 +358,7 @@ function App() {
         </aside>
       )}
       {view !== 'quiz' && view !== 'result' && <PurchaseToast mode={view === 'intro' ? 'quiz' : 'purchase'} />}
+      {view === 'offer' && <EngagementPopups onBuy={startCheckout} />}
     </div>
   );
 }

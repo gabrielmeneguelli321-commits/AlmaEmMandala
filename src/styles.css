@@ -900,3 +900,46 @@ h1, h2, h3, p { margin-top: 0; }
   .post-quiz-art-section--center .post-quiz-art-section__figure { width: calc(100% - 4px); }
   .post-quiz-art-section__figure figcaption { margin-top: 8px; font-size: 13px; }
 }
+/* Hero editorial do teste sem quiz: leitura em duas colunas no desktop e sequência natural no mobile. */
+@media (min-width: 701px) {
+  .sales-page--quiz-offer .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); align-items: center; gap: clamp(34px, 6vw, 92px); text-align: left; }
+  .sales-page--quiz-offer .hero-copy { max-width: 650px; text-align: left; }
+  .sales-page--quiz-offer .hero-visual { width: auto; margin: 0; }
+  .sales-page--quiz-offer .hero-lede { margin-inline: 0; }
+  .sales-page--quiz-offer .hero-details, .sales-page--quiz-offer .hero-purchase { justify-content: flex-start; margin-inline: 0; }
+  .sales-page--quiz-offer .hero-details { flex-direction: row; }
+  .sales-page--quiz-offer .hero-purchase { flex-direction: row; }
+  .sales-page--quiz-offer .microcopy { margin-inline: 0; }
+  .sales-page--quiz-offer .quiz-match { margin-inline: 0; border-left: 2px solid var(--purple); border-top: 0; text-align: left; }
+}
+
+.roulette-backdrop { position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(37, 29, 35, .62); backdrop-filter: blur(7px); }
+.roulette-modal { position: relative; width: min(100%, 430px); max-height: min(92dvh, 720px); overflow: auto; padding: 30px 28px 27px; border: 1px solid rgba(138, 102, 89, .22); border-radius: 12px; background: var(--paper); box-shadow: 0 22px 80px rgba(24, 18, 25, .32); text-align: center; }
+.roulette-close { position: absolute; top: 10px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 28px; line-height: 1; cursor: pointer; }
+.roulette-modal h2 { margin: 12px 0 9px; color: var(--graphite); font: 600 34px/1.08 var(--display); }
+.roulette-modal p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.alma-wheel-frame { width: 230px; aspect-ratio: 1; position: relative; margin: 0 auto 20px; }
+.alma-wheel-pointer { position: absolute; z-index: 2; top: -4px; left: 50%; width: 0; height: 0; transform: translateX(-50%); border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 24px solid var(--purple-deep); }
+.alma-wheel { position: absolute; inset: 7px; border: 8px solid var(--paper); border-radius: 50%; background: conic-gradient(#d9c4b9 0 12.5%, #eee1d8 12.5% 25%, #b8c3ad 25% 37.5%, #f1e6da 37.5% 50%, #d9c4b9 50% 62.5%, #eee1d8 62.5% 75%, #b8c3ad 75% 87.5%, #f1e6da 87.5% 100%); box-shadow: 0 10px 26px rgba(75, 55, 47, .2); transform: rotate(var(--wheel-start)); }
+.alma-wheel--spinning { animation: alma-wheel-spin 3.2s cubic-bezier(.12,.72,.18,1) forwards; }
+@keyframes alma-wheel-spin { from { transform: rotate(var(--wheel-start)); } to { transform: rotate(var(--wheel-stop)); } }
+.alma-wheel-label { position: absolute; top: 50%; left: 50%; width: 83px; transform: translate(-50%, -50%) rotate(var(--wheel-angle)) translateY(-75px) rotate(calc(var(--wheel-angle) * -1)); color: #604b43; font-size: 8px; font-weight: 800; letter-spacing: .5px; }
+.alma-wheel-center { position: absolute; inset: 50%; display: grid; place-content: center; width: 67px; height: 67px; transform: translate(-50%, -50%); border: 3px solid var(--paper); border-radius: 50%; background: var(--purple-deep); color: #fffaf5; font: 700 9px/1.15 var(--body); letter-spacing: .4px; }
+.roulette-spin, .coupon-copy-button { width: 100%; min-height: 52px; margin-top: 13px; border: 0; border-radius: 4px; background: var(--purple); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .5px; cursor: pointer; }
+.roulette-spin:hover, .coupon-copy-button:hover { background: var(--purple-deep); }
+.roulette-spin:disabled { opacity: .7; cursor: wait; }
+.roulette-modal small { display: block; margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.coupon-box { margin: 16px auto 7px; padding: 13px 16px; border: 1px dashed var(--purple); background: #f6eee9; color: var(--purple-deep); font: 700 22px/1 var(--body); letter-spacing: 2px; }
+.coupon-checkout-button { margin-top: 15px; }
+.app-shell[data-theme="dark"] .roulette-modal { background: var(--theme-surface); border-color: var(--theme-border); }
+.app-shell[data-theme="dark"] .roulette-modal h2 { color: var(--theme-text); }
+.app-shell[data-theme="dark"] .alma-wheel-center { border-color: var(--theme-surface); }
+
+@media (max-width: 700px) {
+  .sales-page--quiz-offer .hero { text-align: left; }
+  .sales-page--quiz-offer .hero-copy { text-align: left; }
+  .sales-page--quiz-offer .hero-details, .sales-page--quiz-offer .hero-purchase { justify-content: flex-start; }
+  .roulette-modal { padding: 24px 20px 22px; }
+  .alma-wheel-frame { width: min(68vw, 230px); }
+  .roulette-modal h2 { font-size: 31px; }
+}

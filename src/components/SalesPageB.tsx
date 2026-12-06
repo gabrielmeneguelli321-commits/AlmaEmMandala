@@ -83,9 +83,9 @@ function ThemeButton({ theme, onToggle }: { theme: Theme; onToggle: () => void }
 
 function PriceBlock({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={`offer-b__price${compact ? ' offer-b__price--compact' : ''}`} aria-label={`Preço exibido ${formatPrice(FUNNEL_CONFIG.promotionalPrice)}`}>
+    <div className={`offer-b__price${compact ? ' offer-b__price--compact' : ''}`} aria-label={`Preço exibido ${formatPrice(FUNNEL_CONFIG.offerBPrice)}`}>
       <span>PREÇO ATUAL</span>
-      <strong>{formatPrice(FUNNEL_CONFIG.promotionalPrice)}</strong>
+      <strong>{formatPrice(FUNNEL_CONFIG.offerBPrice)}</strong>
     </div>
   );
 }
