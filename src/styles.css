@@ -537,6 +537,7 @@ h1, h2, h3, p { margin-top: 0; }
 .app-shell[data-theme="dark"] .question-foot,
 .app-shell[data-theme="dark"] .price__from,
 .app-shell[data-theme="dark"] .price__condition { color: var(--theme-copy); }
+.app-shell[data-theme="dark"] .mockup-glow { display: none; }
 .app-shell[data-theme="dark"] .price strong,
 .app-shell[data-theme="dark"] .question-count,
 .app-shell[data-theme="dark"] .levels-card > p,
