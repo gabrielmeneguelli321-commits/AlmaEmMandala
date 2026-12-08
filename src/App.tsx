@@ -236,8 +236,12 @@ function App() {
     const skippedQuiz = view === 'offer' && new URLSearchParams(window.location.search).get('origem') === 'pular-quiz';
     if ((view === 'offer' || view === 'offer-b') && consent === 'accepted' && !skippedQuiz) trackMetaEvent('ViewContent');
     if (view === 'result' && consent === 'accepted') trackMetaEvent('QuizComplete', true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [view, consent]);
+
+  useEffect(() => {
+    // Reposiciona apenas ao trocar de tela. O scroll imediato não disputa com o primeiro gesto do celular.
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [view]);
 
   useEffect(() => {
     document.title = view === 'offer-b'
@@ -295,8 +299,8 @@ function App() {
     if (choice === 'accepted') enableMetaPixel();
   }
 
-  function startCheckout() {
-    const checkoutUrl = createCheckoutUrl();
+  function startCheckout(couponOverride?: string) {
+    const checkoutUrl = createCheckoutUrl(couponOverride);
     if (!checkoutUrl) {
       setCheckoutNotice('A compra online ainda não está liberada. O responsável pelo produto precisa configurar a URL oficial do checkout antes da publicação.');
       window.setTimeout(() => document.getElementById('checkout-notice')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
